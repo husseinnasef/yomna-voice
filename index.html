@@ -7,7 +7,7 @@ try{var _yl=localStorage.getItem('ya.lang');if(_yl==='ar'){document.documentElem
 catch(e){}</script>
 
 <meta charset="utf-8">
-<meta name="build" content="20261230T031741Z">
+<meta name="build" content="20261230T194500Z">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Yomna Ayman · UGC Creator, Model &amp; Voice-over</title>
 <meta name="description" content="Yomna Ayman is a UGC creator, professional model and voice-over artist. Brand content built from the idea and the script to the shoot and the edit.">
@@ -38,7 +38,11 @@ catch(e){}</script>
 <style>
 :root{
   --ink:#17120f; --ink-2:#211a16; --cream:#f3ece2; --cream-2:#e6dccd;
-  --clay:#c4a18e; --tan:#926b5c; --rose:#b98c8c; --wine:#8a2f38; --gold:#d8b98a;
+  --clay:#c4a18e; --tan:#926b5c;
+  /* moss: the green the site has always used as a fill. Fills stay exactly #64823F.
+     Text and icons use a one-step shade of the same hue so they clear 4.5:1. */
+  --moss-fill:#64823F; --accent:#719447; --on-accent:#060803;
+  --rose:var(--moss-fill); --wine:var(--moss-fill); --gold:var(--moss-fill);
   --line:rgba(196,161,142,.28);
   --bg:var(--ink); --fg:var(--cream); --muted:rgba(243,236,226,.62);
   --card:rgba(255,255,255,.035); --card-line:rgba(243,236,226,.10);
@@ -49,6 +53,7 @@ catch(e){}</script>
   --f-d:var(--f-ar-d); --f-b:var(--f-ar);
 }
 html[data-theme="light"]{
+  --accent:#546E35;
   --bg:#f7f1e8; --fg:#1b1512; --muted:rgba(27,21,18,.62);
   --card:rgba(255,255,255,.66); --card-line:rgba(27,21,18,.10);
   --line:rgba(146,107,92,.28);
@@ -65,7 +70,7 @@ body{
 img{max-width:100%;display:block}
 a{color:inherit;text-decoration:none}
 button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
-::selection{background:var(--rose);color:#1b1512}
+::selection{background:var(--moss-fill);color:var(--on-accent)}
 
 /* ambient layers */
 .grain{position:fixed;inset:0;z-index:2;pointer-events:none;opacity:.055;mix-blend-mode:overlay;
@@ -105,7 +110,7 @@ html.pause *, .pause, .pause *{animation-play-state:paused!important}
 @media(min-width:860px){.top nav{display:flex}.top .tools{margin-inline-start:22px}}
 .pill{border:1px solid var(--card-line);border-radius:999px;padding:7px 14px;font-size:.8rem;letter-spacing:.06em;
   display:inline-flex;align-items:center;gap:7px;color:var(--fg);background:var(--card);transition:.3s}
-.pill:hover{border-color:var(--rose);color:var(--rose)}
+.pill:hover{border-color:var(--accent);color:var(--accent)}
 
 /* hero */
 .hero{position:relative;max-width:var(--maxw);margin:0 auto;padding:clamp(74px,10vh,104px) clamp(18px,5vw,40px) clamp(26px,4vw,46px);
@@ -118,16 +123,16 @@ html.pause *, .pause, .pause *{animation-play-state:paused!important}
   font-size:clamp(2.9rem,12vw,6rem);letter-spacing:-.005em}
 .hero h1 .ln{display:block;overflow:hidden}
 .hero h1 .ln>span{display:block;transform:translateY(110%);animation:rise 1.1s cubic-bezier(.19,1,.22,1) forwards}
-.hero h1 .ln:nth-child(2)>span{animation-delay:.13s;color:var(--rose)}
+.hero h1 .ln:nth-child(2)>span{animation-delay:.13s;color:var(--accent)}
 @keyframes rise{to{transform:translateY(0)}}
 .lede{font-size:clamp(.96rem,2.5vw,1.08rem);color:var(--muted);max-width:44ch;margin:0 0 20px}
 .cta{display:flex;flex-wrap:wrap;gap:12px}
 .btn{display:inline-flex;align-items:center;gap:9px;border-radius:999px;padding:13px 24px;font-size:.94rem;
   transition:transform .35s cubic-bezier(.19,1,.22,1),background .3s,color .3s,border-color .3s}
-.btn.primary{background:var(--rose);color:#1b1512;font-weight:500}
+.btn.primary{background:var(--moss-fill);color:var(--on-accent);font-weight:500}
 .btn.primary:hover{transform:translateY(-3px)}
 .btn.ghost{border:1px solid var(--card-line)}
-.btn.ghost:hover{border-color:var(--rose);color:var(--rose);transform:translateY(-3px)}
+.btn.ghost:hover{border-color:var(--accent);color:var(--accent);transform:translateY(-3px)}
 .hero-img{position:relative;margin:0}
 .hero-img img{width:100%;aspect-ratio:4/5;object-fit:cover;border-radius:150px 22px 22px 22px;box-shadow:var(--shadow);
   animation:float 9s ease-in-out infinite}
@@ -144,7 +149,7 @@ html.pause *, .pause, .pause *{animation-play-state:paused!important}
 .marq{border-block:1px solid var(--card-line);overflow:hidden;padding:14px 0;background:color-mix(in srgb,var(--card) 60%,transparent)}
 .marq-track{display:flex;gap:34px;width:max-content;animation:slide 34s linear infinite}
 .marq span{font-family:var(--f-d);font-size:clamp(1rem,2.6vw,1.35rem);color:var(--clay);white-space:nowrap;display:flex;align-items:center;gap:34px}
-.marq span::after{content:"✳";font-size:.7em;color:var(--rose)}
+.marq span::after{content:"✳";font-size:.7em;color:var(--accent)}
 @keyframes slide{to{transform:translateX(-50%)}}
 html[dir="rtl"] .marq-track{animation-direction:reverse}
 
@@ -163,7 +168,7 @@ section{max-width:var(--maxw);margin:0 auto;padding:clamp(58px,9vw,104px) clamp(
 .about .pic .tag{position:absolute;top:14px;inset-inline-start:14px;font-size:.72rem;letter-spacing:.14em;
   background:color-mix(in srgb,var(--bg) 70%,transparent);border:1px solid var(--card-line);border-radius:999px;padding:6px 12px}
 .quote{font-family:var(--f-d);font-size:clamp(1.22rem,3.6vw,1.72rem);line-height:1.6;margin:0 0 18px}
-.quote b{color:var(--rose);font-weight:600}
+.quote b{color:var(--accent);font-weight:600}
 .about .sub{color:var(--muted);margin:0 0 22px}
 .chips{display:flex;flex-wrap:wrap;gap:9px}
 .chip{border:1px solid var(--card-line);border-radius:999px;padding:7px 15px;font-size:.82rem;color:var(--clay)}
@@ -176,7 +181,7 @@ section{max-width:var(--maxw);margin:0 auto;padding:clamp(58px,9vw,104px) clamp(
   background:var(--card);overflow:hidden;transition:transform .5s cubic-bezier(.19,1,.22,1),border-color .4s}
 .svc:hover{transform:translateY(-6px);border-color:color-mix(in srgb,var(--rose) 55%,transparent)}
 .svc i{display:grid;place-items:center;width:44px;height:44px;border-radius:14px;margin-bottom:16px;
-  background:color-mix(in srgb,var(--rose) 16%,transparent);color:var(--rose)}
+  background:color-mix(in srgb,var(--rose) 14%,transparent);color:var(--accent)}
 .svc i svg{width:22px;height:22px;stroke:currentColor;fill:none;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
 .svc h3{font-family:var(--f-d);font-size:1.16rem;margin:0 0 8px;font-weight:600}
 .svc p{margin:0;color:var(--muted);font-size:.92rem}
@@ -191,7 +196,7 @@ section{max-width:var(--maxw);margin:0 auto;padding:clamp(58px,9vw,104px) clamp(
 .fbtn:hover:not([aria-pressed="true"]){color:var(--fg);border-color:var(--clay)}
 .work{display:grid;gap:18px;grid-template-columns:repeat(2,1fr)}
 @media(min-width:820px){.work{grid-template-columns:repeat(3,1fr)}}
-@media(min-width:1100px){.work{grid-template-columns:repeat(4,1fr)}}
+@media(min-width:1100px){.work{grid-template-columns:repeat(3,1fr)}}
 .card{position:relative;border-radius:18px;overflow:hidden;background:var(--ink-2);border:1px solid var(--card-line);
   transition:transform .55s cubic-bezier(.19,1,.22,1),opacity .4s;cursor:pointer}
 .card:hover{transform:translateY(-6px)}
@@ -202,21 +207,24 @@ section{max-width:var(--maxw);margin:0 auto;padding:clamp(58px,9vw,104px) clamp(
 .card .play{position:absolute;inset:0;display:grid;place-items:center}
 .card .play span{width:52px;height:52px;border-radius:50%;background:rgba(20,14,12,.42);backdrop-filter:blur(6px);
   border:1px solid rgba(255,255,255,.4);display:grid;place-items:center;transition:.35s}
-.card:hover .play span{background:var(--rose);border-color:var(--rose)}
+.card:hover .play span{background:var(--rose);border-color:var(--accent)}
 .card .play svg{width:16px;height:16px;fill:#fff;transform:translateX(1px)}
 html[dir="rtl"] .card .play svg{transform:translateX(-1px) scaleX(-1)}
 .card .meta{padding:12px 14px 15px}
+
+/* equal card heights: every caption block reserves two lines */
+.card .cap{min-height:3.85em;max-height:3.85em;overflow:hidden;line-height:1.35}
 .card .tag{font-size:.68rem;letter-spacing:.14em;text-transform:uppercase;color:var(--clay)}
 .card .cap{margin:5px 0 0;font-size:.86rem;line-height:1.55;color:var(--fg);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
 #workGrid .card .cap{display:block;overflow:visible;-webkit-line-clamp:none;text-wrap:balance}
 
 /* gallery */
 .gal{display:grid;gap:12px;grid-template-columns:repeat(2,1fr)}
-@media(min-width:700px){.gal{grid-template-columns:repeat(4,1fr);grid-auto-rows:180px}}
+@media(min-width:700px){.gal{grid-template-columns:repeat(4,1fr)}}
 .gal figure{margin:0;position:relative;overflow:hidden;border-radius:16px;cursor:zoom-in;background:var(--ink-2)}
-@media(min-width:700px){.gal figure.tall{grid-row:span 2}.gal figure.wide{grid-column:span 2}}
+
 .gal img{width:100%;height:100%;object-fit:cover;aspect-ratio:3/4;transition:transform 1.1s cubic-bezier(.19,1,.22,1),filter .5s}
-@media(min-width:700px){.gal img{aspect-ratio:auto}}
+
 .gal figure:hover img{transform:scale(1.05)}
 .gal figure::after{content:"";position:absolute;inset:0;background:linear-gradient(to top,rgba(23,18,15,.35),transparent 55%);opacity:0;transition:opacity .4s}
 .gal figure:hover::after{opacity:1}
@@ -232,7 +240,7 @@ html[dir="rtl"] .card .play svg{transform:translateX(-1px) scaleX(-1)}
 .links{display:grid;gap:10px}
 .lnk{display:flex;align-items:center;gap:13px;padding:14px 16px;border:1px solid var(--card-line);border-radius:15px;
   transition:.35s;background:color-mix(in srgb,var(--bg) 40%,transparent)}
-.lnk:hover{border-color:var(--rose);transform:translateX(-4px)}
+.lnk:hover{border-color:var(--accent);transform:translateX(-4px)}
 html[dir="ltr"] .lnk:hover{transform:translateX(4px)}
 .lnk .ic{width:36px;height:36px;border-radius:11px;display:grid;place-items:center;background:color-mix(in srgb,var(--rose) 15%,transparent);flex:none}
 .lnk .ic svg{width:17px;height:17px;fill:var(--rose)}
@@ -259,7 +267,7 @@ footer{border-top:1px solid var(--card-line);padding:30px clamp(18px,5vw,40px);d
   padding:8px;border-radius:999px;border:1px solid var(--card-line);
   background:color-mix(in srgb,var(--bg) 82%,transparent);backdrop-filter:blur(16px);box-shadow:var(--shadow)}
 .mbar a{flex:1;text-align:center;padding:11px 6px;border-radius:999px;font-size:.86rem}
-.mbar a:first-child{background:var(--rose);color:#1b1512;font-weight:500}
+.mbar a:first-child{background:var(--moss-fill);color:var(--on-accent);font-weight:500}
 @media(min-width:860px){.mbar{display:none}}
 
 
@@ -269,7 +277,7 @@ footer{border-top:1px solid var(--card-line);padding:30px clamp(18px,5vw,40px);d
 .secnav::-webkit-scrollbar{display:none}
 .secnav a{flex:none;border:1px solid var(--card-line);border-radius:999px;padding:9px 16px;font-size:.82rem;
   color:var(--muted);background:var(--card);transition:.3s}
-.secnav a:hover,.secnav a:active{border-color:var(--rose);color:var(--fg)}
+.secnav a:hover,.secnav a:active{border-color:var(--accent);color:var(--fg)}
 
 /* scroll progress */
 .bar{position:fixed;top:0;inset-inline-start:0;height:2px;background:linear-gradient(90deg,var(--rose),var(--gold));
@@ -277,7 +285,7 @@ footer{border-top:1px solid var(--card-line);padding:30px clamp(18px,5vw,40px);d
 
 /* floating whatsapp */
 .fab{position:fixed;inset-inline-end:16px;bottom:86px;z-index:46;width:54px;height:54px;border-radius:50%;
-  display:grid;place-items:center;background:var(--rose);color:#1b1512;box-shadow:0 12px 30px -10px rgba(0,0,0,.6);
+  display:grid;place-items:center;background:var(--moss-fill);color:var(--on-accent);box-shadow:0 12px 30px -10px rgba(0,0,0,.6);
   transition:transform .35s cubic-bezier(.19,1,.22,1)}
 .fab:hover{transform:scale(1.07)}
 .fab{transition:.35s}
@@ -291,9 +299,9 @@ body.at-top .fab{opacity:0;transform:scale(.6);pointer-events:none}
 .audios{display:grid;gap:10px}
 .audio{display:flex;align-items:center;gap:14px;padding:14px 16px;border:1px solid var(--card-line);border-radius:16px;
   background:var(--card);transition:.35s}
-.audio:hover{border-color:var(--rose)}
+.audio:hover{border-color:var(--accent)}
 .audio button{width:42px;height:42px;border-radius:50%;flex:none;display:grid;place-items:center;
-  background:color-mix(in srgb,var(--rose) 20%,transparent);color:var(--rose)}
+  background:color-mix(in srgb,var(--rose) 14%,transparent);color:var(--accent)}
 .audio button svg{width:15px;height:15px;fill:currentColor}
 .audio .wave{display:flex;align-items:center;gap:2px;height:26px;flex:1;min-width:0}
 .audio .wave i{display:block;width:2px;border-radius:2px;background:var(--clay);opacity:.5;height:6px}
@@ -347,8 +355,15 @@ html[data-theme="light"] .i-sun{display:none}
 /* opening: the photograph owns the viewport, the name sits inside it, she is cut on top */
 .opening{position:relative;max-width:none;margin:0;padding:0;height:100svh;min-height:540px;
   overflow:hidden;background:#0d0908;isolation:isolate}
-.op-stage{position:absolute;inset:0;overflow:hidden;--fw:100vw}
-.op-frame{position:absolute;top:0;left:50%;transform:translateX(-50%);
+.op-stage{position:absolute;inset:0;overflow:hidden;--fw:100vw;
+  --drop:clamp(38px,6svh,68px)}
+.op-back{position:absolute;inset:0;z-index:0;overflow:hidden;background:#0d0908}
+.op-back::before{content:"";position:absolute;left:50%;width:var(--fw);aspect-ratio:1122/1402;
+  top:var(--drop);
+  transform:translateX(-50%) scaleY(-1);transform-origin:50% 0;
+  background-image:url(assets/p/hero.jpg);background-size:100% 100%;background-repeat:no-repeat;
+  filter:brightness(.74) saturate(.96) contrast(1.03)}
+.op-frame{position:absolute;top:var(--drop);left:50%;transform:translateX(-50%);
   width:var(--fw);aspect-ratio:1122/1402;z-index:1}
 .op-photo{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;
   filter:brightness(.74) saturate(.96) contrast(1.03)}
@@ -364,7 +379,7 @@ html[lang="ar"] .op-name{line-height:1;letter-spacing:0}
 html[lang="ar"] .op-name span:first-child{font-size:clamp(2.6rem,15.4vw,7rem)}
 html[lang="ar"] .op-name span:last-child{font-size:clamp(1.15rem,6.2vw,2.5rem);letter-spacing:0}
 /* ---- hero type composition: solid / outline / cropped, with editorial furniture ---- */
-:root{--red:#d94b3d}
+:root{--red:var(--moss-fill)}
 .op-type{position:absolute;inset:0;z-index:5;pointer-events:none;user-select:none;
   font-family:var(--f-d);color:#fbf4ea;text-shadow:0 4px 34px rgba(0,0,0,.6)}
 .op-type .w{position:absolute;display:block;overflow:visible;line-height:.95;white-space:nowrap;width:max-content}
@@ -379,7 +394,7 @@ html[lang="ar"] .op-name span:last-child{font-size:clamp(1.15rem,6.2vw,2.5rem);l
 .t-ayman{left:3.5%;top:15.5%;font-size:clamp(2.2rem,17vw,5.2rem);letter-spacing:.02em;
   color:transparent;-webkit-text-stroke:1.7px rgba(251,244,234,.95);filter:drop-shadow(0 2px 18px rgba(0,0,0,.45))}
 .t-ayman>i{animation-delay:.24s}
-.t-third{left:3.5%;top:27.5%;font-size:clamp(2rem,14vw,3.6rem);color:var(--red);letter-spacing:-.01em}
+.t-third{left:3.5%;top:27.5%;font-size:clamp(2rem,14vw,3.6rem);color:var(--moss-fill);letter-spacing:-.01em}
 .t-third>i{animation-delay:.38s}
 html[lang="ar"] .op-type{font-family:var(--f-ar);font-weight:800;letter-spacing:0}
 html[lang="ar"] .op-type .w{line-height:1.26;overflow:visible;white-space:nowrap;width:max-content}
@@ -398,7 +413,7 @@ html[lang="ar"] .t-third{left:5%;top:20.5%;font-size:clamp(1.4rem,13.1vw,6.4rem)
   display:grid;place-items:center;color:#fbf4ea;pointer-events:none}
 .op-badge .ring{position:absolute;inset:0;border-radius:50%;border:1px solid rgba(251,244,234,.5)}
 .op-badge .mono{font-family:var(--f-d);font-size:1.18rem;letter-spacing:.02em;line-height:1}
-.op-badge .ring2{position:absolute;inset:5px;border-radius:50%;border:1px dashed rgba(217,75,61,.9);animation:spin 26s linear infinite}
+.op-badge .ring2{position:absolute;inset:5px;border-radius:50%;border:1px dashed color-mix(in srgb,var(--moss-fill) 90%,transparent);animation:spin 26s linear infinite}
 @keyframes spin{to{transform:rotate(360deg)}}
 .op-noise{position:absolute;inset:0;z-index:4;pointer-events:none;opacity:.16;mix-blend-mode:overlay;
   background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3'/%3E%3C/filter%3E%3Crect width='140' height='140' filter='url(%23n)'/%3E%3C/svg%3E")}
@@ -417,7 +432,7 @@ html[lang="ar"] .t-third{left:5%;top:20.5%;font-size:clamp(1.4rem,13.1vw,6.4rem)
 @media(prefers-reduced-motion:reduce){.op-type .w>i{transform:none;clip-path:none;animation:none}.op-badge .ring{animation:none}}
 
 .op-cut{position:absolute;z-index:6;max-width:none;max-height:none;object-fit:contain;object-position:bottom;
-  left:calc(50% - var(--fw) / 2 + var(--fw) * 0.080214);top:calc(var(--fw) * 0.036542);
+  left:calc(50% - var(--fw) / 2 + var(--fw) * 0.080214);top:calc(var(--fw) * 0.036542 + var(--drop));
   width:calc(var(--fw) * 0.744207);height:calc(var(--fw) * 1.213012)}
 .op-scrim{position:absolute;inset:0;z-index:4;pointer-events:none;
   background:radial-gradient(120% 90% at 50% 40%,rgba(8,6,5,0) 42%,rgba(8,6,5,.55) 100%),
@@ -459,8 +474,8 @@ html[lang="ar"] li,html[lang="ar"] b,html[lang="ar"] em,html[lang="ar"] small,
 html[lang="ar"] figcaption{letter-spacing:0}
 /* the header sits on the photo at the top: always light there */
 body.at-top .top .brand,body.at-top .top nav a,
-html[data-theme="light"] body.at-top .top .brand,html[data-theme="light"] body.at-top .top nav a{color:#fbf4ea}
-html[data-theme="light"] body.at-top .top .ntool{color:#fbf4ea;border-color:rgba(255,255,255,.34)}
+html[data-theme="light"] body.at-top .top .brand,html[data-theme="light"] body.at-top .top nav a{color:#1b1512}
+html[data-theme="light"] body.at-top .top .ntool{color:#1b1512;border-color:rgba(27,21,18,.24)}
 @media(min-width:900px){
   .op-foot{max-width:760px;padding:0 clamp(28px,6vw,72px) clamp(30px,5vh,54px)}
   .op-kicker{font-size:.66rem;letter-spacing:.28em;margin-bottom:12px}
@@ -765,7 +780,7 @@ html[lang="ar"] .shead h2{font-size:clamp(2.05rem,6.4vw,3.15rem)}
 }
 
 /* ---------- 3. staggered row reveals ---------- */
-.brand .live{width:6px;height:6px;border-radius:50%;background:var(--rose);flex:none;
+.brand .live{width:6px;height:6px;border-radius:50%;background:var(--moss-fill);color:var(--on-accent);flex:none;
   box-shadow:0 0 0 0 rgba(185,140,140,.55);animation:liveDot 2.8s ease-out infinite}
 @keyframes liveDot{0%{box-shadow:0 0 0 0 rgba(185,140,140,.55)}70%,100%{box-shadow:0 0 0 7px rgba(185,140,140,0)}}
 .op-foot .op-kicker::before{animation:kLine 3.6s ease-in-out infinite}
@@ -849,8 +864,8 @@ html[data-theme="light"] body.scrolled .top nav a{text-shadow:0 1px 2px rgba(255
 body.scrolled .top .ntool{background:color-mix(in srgb,var(--bg) 46%,transparent)}
 
 /* hero accent word: the green of the foliage in her photo (sampled from assets/p/hero.jpg) */
-:root{--moss:#64823f}
-.t-third,.t-third>i,html[lang="ar"] .t-third,html[lang="ar"] .t-third>i{color:var(--moss)}
+:root{--moss:var(--moss-fill)}
+.t-third,.t-third>i,html[lang="ar"] .t-third,html[lang="ar"] .t-third>i{color:var(--moss-fill)}
 /* the site switches backdrop-filter off on phones for GPU reasons; the scrolled header
    is one small fixed strip, so it keeps its glass there (and the blur stays modest) */
 @media (hover:none),(max-width:900px){
@@ -968,7 +983,7 @@ html[data-theme="light"] #themeBtn .i-sun{display:block}
 /* ================= v8 — floating WhatsApp ================= */
 .wa-fab{position:fixed;inset-inline-end:16px;bottom:calc(16px + env(safe-area-inset-bottom,0px));
   width:54px;height:54px;border-radius:50%;display:grid;place-items:center;z-index:60;
-  background:var(--rose);color:#1b1512;text-decoration:none;
+  background:var(--moss-fill);color:var(--on-accent);text-decoration:none;
   box-shadow:0 14px 28px -10px rgba(0,0,0,.55),0 2px 6px rgba(0,0,0,.22);
   transition:transform .28s cubic-bezier(.19,1,.22,1),box-shadow .28s,opacity .3s}
 .wa-fab svg{width:26px;height:26px;fill:currentColor;display:block}
@@ -987,7 +1002,7 @@ html[lang="ar"] .op-type{font-family:"Tajawal","Marhey",sans-serif}
 html[lang="ar"] .op-type .w>i{font-weight:800;letter-spacing:0}
 html[lang="ar"] .op-type .w{line-height:1.36}
 /* the floating button uses the hero's green, with a light icon on it */
-.wa-fab{background:var(--moss);color:#f6f2e9}
+.wa-fab{background:var(--moss);color:var(--on-accent)}
 .wa-fab:hover,.wa-fab:focus-visible{background:color-mix(in srgb,var(--moss) 88%,#000)}
 
 
@@ -996,7 +1011,7 @@ html[dir="rtl"] .op-type,html[dir="rtl"] .top{direction:ltr}
 html[dir="rtl"] .op-type .w{text-align:left}
 html[dir="rtl"] .op-stage{direction:ltr}
 /* UGC is the site red, as in the approved hero */
-.t-third,.t-third>i,html[lang="ar"] .t-third,html[lang="ar"] .t-third>i{color:var(--red)}
+.t-third,.t-third>i,html[lang="ar"] .t-third,html[lang="ar"] .t-third>i{color:var(--moss-fill)}
 /* real 44px controls, the circles keep their design size */
 #themeBtn,#langBtn{width:44px;height:44px}
 .op-social a{width:44px;height:44px}
@@ -1049,7 +1064,7 @@ html[lang="ar"] body .op-type .t-third,html[lang="ar"] body .op-type .t-third>i{
   letter-spacing:-.01em!important;
   word-spacing:normal!important;
   line-height:.95!important;
-  color:var(--red)!important;
+  color:var(--accent)!important;
   left:3.5%!important;
   top:27.5%!important;
 }
@@ -1106,10 +1121,14 @@ html[lang="ar"] body .op-type .t-ayman{top:calc(16% + 2.1vw)!important}
   .card .cap,.card .tag{transition:transform .5s cubic-bezier(.19,1,.22,1)}
   .card:hover .cap,.card:hover .tag{transform:translateY(-2px)}
   .btn,.fbtn{transition:transform .35s cubic-bezier(.19,1,.22,1),background .3s,color .3s}
-  #cursorLight{position:fixed;width:520px;height:520px;border-radius:50%;pointer-events:none;z-index:1;
-    background:radial-gradient(circle,rgba(196,161,142,.13),rgba(196,161,142,0) 62%);
-    transform:translate(-50%,-50%);opacity:0;transition:opacity .5s}
-  html[data-theme="light"] #cursorLight{background:radial-gradient(circle,rgba(146,107,92,.10),rgba(146,107,92,0) 62%)}
+  #cursorLight{position:fixed;left:0;top:0;width:600px;height:600px;border-radius:50%;pointer-events:none;z-index:45;
+    will-change:transform;transform:translate3d(-999px,-999px,0);
+    background:
+      radial-gradient(circle closest-side,rgba(255,232,205,.15) 0%,rgba(248,220,190,.12) 15%,rgba(235,203,175,.09) 30%,rgba(214,178,156,.058) 47%,rgba(196,161,142,.032) 64%,rgba(196,161,142,.013) 80%,rgba(196,161,142,0) 100%);
+    mix-blend-mode:screen;opacity:0;transition:opacity .45s ease}
+  html[data-theme="light"] #cursorLight{mix-blend-mode:multiply;
+    background:
+      radial-gradient(circle closest-side,rgba(214,178,156,.20) 0%,rgba(214,178,156,.16) 16%,rgba(206,170,148,.12) 32%,rgba(196,161,142,.08) 50%,rgba(196,161,142,.045) 68%,rgba(196,161,142,.018) 84%,rgba(196,161,142,0) 100%)}
 }
 .glow{animation:ambDrift 22s ease-in-out infinite alternate}
 @keyframes ambDrift{from{transform:translate(-52%,-54%) scale(1)}to{transform:translate(-48%,-46%) scale(1.08)}}
@@ -1146,16 +1165,14 @@ html[data-theme="light"] #home .op-stage{background:#17120f}
 }
 .op-type .w>i{animation:riseIn2 .95s cubic-bezier(.19,1,.22,1) forwards}
 @keyframes riseIn2{from{clip-path:inset(0 0 108% 0);transform:translateY(.42em);opacity:0}
-                   to{clip-path:inset(0 0 -6% 0);transform:none;opacity:1}}
+                   to{clip-path:inset(-16% -12% -16% -12%);transform:none;opacity:1}}
 .glow{animation-duration:13s}
 @keyframes ambDrift{from{transform:translate(-56%,-58%) scale(1)}to{transform:translate(-44%,-42%) scale(1.16)}}
 @media (hover:hover) and (pointer:fine){
   .card:hover{transform:translateY(-14px)}
   .card:hover .shot img,.card:hover img{transform:scale(1.12)}
   .card:hover .cap,.card:hover .tag{transform:translateY(-5px)}
-  #cursorLight{width:620px;height:620px;
-    background:radial-gradient(circle,rgba(214,178,156,.26),rgba(214,178,156,0) 64%)}
-  html[data-theme="light"] #cursorLight{background:radial-gradient(circle,rgba(146,107,92,.20),rgba(146,107,92,0) 64%)}
+  #cursorLight{width:820px;height:820px}
 }
 /* (old reduce-motion block removed: motion now plays for everyone) */
 
@@ -1208,6 +1225,107 @@ html body .op-frame{transform:translateX(-50%)!important}
   @keyframes lineIn{to{opacity:1;transform:none}}
   .op-badge .ring{animation:pulseRing 2.9s ease-out infinite!important}
 }
+
+/* closing thank-you */
+#thanks .thanks{display:grid;gap:clamp(22px,4vw,46px);align-items:center}
+@media(min-width:860px){#thanks .thanks{grid-template-columns:.8fr 1fr}}
+#thanks .thanks-pic{margin:0;position:relative;border-radius:var(--r);overflow:hidden;border:1px solid var(--card-line);background:var(--ink-2);box-shadow:var(--shadow)}
+html[data-theme="light"] #thanks .thanks-pic{background:#fffdf9}
+#thanks .thanks-pic img{display:block;width:100%;height:100%;aspect-ratio:4/5;object-fit:cover;object-position:50% 26%}
+#thanks .thanks-copy .quote{margin-bottom:14px;text-wrap:balance}
+#thanks .thanks-copy .sub{margin:0;max-width:44ch}
+html[lang="ar"] #thanks .thanks-copy .quote{line-height:1.75}
+html[lang="ar"] #thanks .thanks-copy .sub{line-height:1.9;max-width:40ch}
+
+/* ---- hero type: one authoritative rule set, last in the sheet.
+   The three words sit in normal flow so the gaps are tied to the type size, not to the
+   viewport height: the old percentage tops collided on any desktop window shorter than
+   ~1000px. Sizes use min(vw,svh) so a short window shrinks the type instead of stacking it. ---- */
+@media(min-width:900px){
+  html body .op-type{display:flex!important;flex-direction:column!important;align-items:flex-start!important;
+    justify-content:flex-start!important;padding-top:clamp(58px,7.5svh,118px)!important}
+  html[lang] body .op-type .w.w{position:relative!important;left:auto!important;top:auto!important;width:max-content!important}
+  html body .op-type .w.t-yomna{font-size:clamp(4.4rem,min(12.4vw,16.5svh),12rem)!important;margin-left:3%!important;margin-top:0!important}
+  html body .op-type .w.t-ayman{font-size:clamp(3.2rem,min(9.7vw,12.9svh),9.4rem)!important;margin-left:5%!important;margin-top:.02em!important}
+  html body .op-type .w.t-third{font-size:clamp(2.8rem,min(8.8vw,11.7svh),8.5rem)!important;margin-left:3%!important;margin-top:.2em!important}
+  html[lang="ar"] body .op-type .w.t-yomna{font-size:clamp(2.8rem,min(7.8vw,10.4svh),6.8rem)!important;margin-left:7%!important;margin-top:0!important}
+  html[lang="ar"] body .op-type .w.t-ayman{font-size:clamp(2.2rem,min(6.9vw,9.1svh),5.9rem)!important;margin-left:7%!important;margin-top:.8em!important}
+  html[lang="ar"] body .op-type .w.t-third{font-size:clamp(1.9rem,min(5.4vw,7.2svh),4.6rem)!important;margin-left:7%!important;margin-top:.42em!important}
+  html body .op-tick{left:14px!important;top:42%!important;transform-origin:left center!important;transform:rotate(-90deg)!important}
+  html[dir="rtl"] body .op-type{direction:ltr!important}
+}
+/* short desktop windows: the hero copy block is a fixed height, so the type steps down again */
+@media(min-width:900px) and (max-height:800px){
+  html body .op-type{padding-top:clamp(44px,5.6svh,80px)!important}
+  html body .op-type .w.t-yomna{font-size:clamp(4rem,min(12.4vw,15.2svh),11rem)!important}
+  html body .op-type .w.t-ayman{font-size:clamp(3rem,min(9.7vw,11.9svh),8.6rem)!important}
+  html body .op-type .w.t-third{font-size:clamp(2.6rem,min(8.8vw,10.8svh),7.8rem)!important}
+  html[lang="ar"] body .op-type .w.t-yomna{font-size:clamp(2.6rem,min(7.8vw,9.6svh),6.2rem)!important}
+  html[lang="ar"] body .op-type .w.t-ayman{font-size:clamp(2rem,min(6.9vw,8.4svh),5.4rem)!important}
+  html[lang="ar"] body .op-type .w.t-third{font-size:clamp(1.8rem,min(5.4vw,6.6svh),4.2rem)!important}
+}
+@media(min-width:900px) and (max-height:740px){
+  html body .op-type .w.t-yomna{font-size:clamp(3.6rem,min(11.6vw,13.4svh),9.6rem)!important}
+  html body .op-type .w.t-ayman{font-size:clamp(2.8rem,min(9.1vw,10.5svh),7.6rem)!important}
+  html body .op-type .w.t-third{font-size:clamp(2.4rem,min(8.3vw,9.5svh),7rem)!important}
+  html[lang="ar"] body .op-type .w.t-yomna{font-size:clamp(2.4rem,min(7.4vw,8.6svh),5.6rem)!important}
+  html[lang="ar"] body .op-type .w.t-ayman{font-size:clamp(1.9rem,min(6.5vw,7.5svh),4.9rem)!important}
+  html[lang="ar"] body .op-type .w.t-third{font-size:clamp(1.7rem,min(5.1vw,5.9svh),3.9rem)!important}
+}
+/* Arabic needs more leading than the Latin serif at the same size: the descenders of one line
+   were landing on the ascenders of the next in the About paragraph and the section copy */
+html[lang="ar"] .quote{line-height:2.25}
+html[lang="ar"] .sub{line-height:1.9}
+html[lang="ar"] .svc p{line-height:1.8}
+html[lang="ar"] .shead p{line-height:1.85}
+html[lang="ar"] .op-lede{line-height:1.85}
+html[lang="ar"] #thanks .sub{line-height:1.95}
+/* ---- Arabic glyph clearance: Aref Ruqaa and the Arabic display faces have deep descenders
+   (ى, ن, م tails, hamza below) that fall outside the line box. Every box that clips had to be
+   opened up so no tail is cut, in both languages, at every width. ---- */
+html[lang="ar"] .shead h2{clip-path:none!important}
+html[lang="ar"] .shead.rvh h2,html[lang="ar"] .shead.rvh.in h2{clip-path:none!important}
+html[lang="ar"] .card .cap{min-height:4.15em;max-height:4.15em;line-height:1.6;padding-bottom:2px;
+  display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+html[lang="ar"] .btn.primary,html[lang="ar"] .btn{overflow:hidden;line-height:1.35;padding-block:12px;justify-content:center}
+html[lang="ar"] .btn::after{border-radius:inherit}
+html[lang="ar"] .marq{padding-block:18px}
+
+/* ---- light theme reaches the hero: the photograph stays, but the frame, the scrim and the
+   copy invert so flipping the theme is visible without scrolling ---- */
+html[data-theme="light"] #home.opening{background:#f7f1e8}
+html[data-theme="light"] #home .op-stage{background:#f7f1e8}
+html[data-theme="light"] #home .op-photo{filter:brightness(1.04) saturate(.92) contrast(.98)}
+html[data-theme="light"] .op-back::before{filter:brightness(1.04) saturate(.92) contrast(.98)}
+html[data-theme="light"] #home .op-scrim{background:linear-gradient(to bottom,rgba(247,241,232,.90) 0%,rgba(247,241,232,.42) 26%,rgba(247,241,232,.06) 52%,rgba(247,241,232,.40) 78%,rgba(247,241,232,.92) 100%)}
+html[data-theme="light"] #home::after{background:linear-gradient(to top,rgba(247,241,232,.80) 0%,rgba(247,241,232,.62) 30%,rgba(247,241,232,.34) 56%,rgba(247,241,232,.08) 80%,rgba(247,241,232,0) 100%)}
+html[data-theme="light"] #home .op-foot,html[data-theme="light"] #home .op-foot *{color:#1b1512}
+html[data-theme="light"] #home .op-kicker::before{background:var(--wine)}
+html[data-theme="light"] #home .op-type,html[data-theme="light"] #home .op-type *{color:#241a15;text-shadow:0 2px 24px rgba(255,255,255,.55)}
+html[data-theme="light"] #home .t-ayman{color:transparent;-webkit-text-stroke:1.7px rgba(36,26,21,.9)}
+html[data-theme="light"] #home .t-third{color:var(--moss-fill)}
+html[data-theme="light"] #home .op-tick{color:rgba(36,26,21,.75)}
+html[data-theme="light"] #home .btn.ghost{color:#1b1512;border-color:rgba(27,21,18,.35);background:rgba(255,255,255,.55)}
+html[data-theme="light"] #home .op-social a{color:#1b1512;border-color:rgba(27,21,18,.2);background:rgba(255,255,255,.6)}
+/* ---- smoothness: the two full-viewport effects that repainted on every scroll frame ---- */
+.grain{mix-blend-mode:normal!important;opacity:.035!important}
+.glow{animation:none!important;transform:translate(-50%,-54%) scale(1.02)}
+.op-photo,.op-cut{will-change:auto}
+html[data-theme="light"] .top a,html[data-theme="light"] .top .brand,html[data-theme="light"] .top button{color:#1b1512}
+html[data-theme="light"] .top{border-bottom-color:rgba(27,21,18,.10)}
+html[data-theme="light"] body.at-top .top{border-bottom-color:transparent}
+html[data-theme="light"] .top .ntool{border-color:rgba(27,21,18,.22);background:rgba(255,255,255,.55)}
+/* light theme hero: small type that was cream on cream */
+html[data-theme="light"] #home .op-kicker{color:rgba(27,21,18,.62)}
+html[data-theme="light"] #home .op-tick{color:rgba(27,21,18,.55);text-shadow:none}
+html[data-theme="light"] #home .op-badge{color:#1b1512}
+html[data-theme="light"] #home .op-badge .ring{border-color:rgba(27,21,18,.30)}
+html[data-theme="light"] #home .op-social a{color:#1b1512!important;border-color:rgba(27,21,18,.24);background:rgba(255,255,255,.7)}
+html[data-theme="light"] #home .btn.primary{background:var(--moss-fill);color:var(--on-accent)}
+/* ---- light theme: the green accent needs a dark surround to stay readable ---- */
+html[data-theme="light"] .quote b,html[data-theme="light"] .quote strong{color:var(--accent);background:none}
+html[data-theme="light"] #home .t-third{text-shadow:0 2px 0 rgba(16,22,14,.30),0 16px 40px rgba(16,22,14,.26)}
+html[data-theme="light"] #home .op-name2{color:#141a12}
 </style>
 </head>
 <body>
@@ -1234,6 +1352,7 @@ html body .op-frame{transform:translateX(-50%)!important}
 <main>
 <section class="opening" id="home">
   <div class="op-stage">
+    <div class="op-back" aria-hidden="true"></div>
     <div class="op-frame">
       <img class="op-photo" src="assets/p/hero.jpg" alt="" aria-hidden="true" width="1122" height="1402" fetchpriority="high">
     </div>
@@ -1277,7 +1396,8 @@ html body .op-frame{transform:translateX(-50%)!important}
     </div>
     <div class="rv">
       <p class="quote" data-html-ar="أنا <b>يُمنى أيمن</b>، صانعة محتوى <b>UGC</b> <b>وموديل محترفة</b>. عندي ستوديو في البيت مجهّز بأحدث التقنيات لتصوير صور وفيديوهات بجودة عالية. لو محتاجين حد يقدّم منتجاتكم بشكل كرييتف، أنا هنا أساعدكم." data-html-en="I'm <b>Yomna Ayman</b>, a <b>UGC creator</b> and <b>professional model</b>. I have a home studio equipped with the latest technology for high-quality photo and video production. If you need someone to promote your products creatively, I'm here to help.">أنا <b>يُمنى أيمن</b>، صانعة محتوى <b>UGC</b> <b>وموديل محترفة</b>. عندي ستوديو في البيت مجهّز بأحدث التقنيات لتصوير صور وفيديوهات بجودة عالية. لو محتاجين حد يقدّم منتجاتكم بشكل كرييتف، أنا هنا أساعدكم.</p>
-      <p class="sub" data-ar="بيوتي وفاشون ولايف ستايل ومنتجات، من الفكرة والسكريبت للتصوير والمونتاج، وبحوّل المنتج لمحتوى حقيقي بتصدّقه." data-en="Beauty, fashion, lifestyle and products, from the idea and the script to the shoot and the edit, turning a product into content people actually trust.">بيوتي وفاشون ولايف ستايل ومنتجات — من الفكرة والسكريبت للتصوير والمونتاج، وبحوّل المنتج لمحتوى حقيقي بتصدّقه.</p>
+      <p class="sub" data-ar="بيوتي وفاشون ولايف ستايل ومنتجات، من الفكرة والسكريبت للتصوير والمونتاج، وبحوّل المنتج لمحتوى حقيقي الناس بتصدّقه." data-en="Beauty, fashion, lifestyle and products, from the idea and the script to the shoot and the edit, turning a product into content people actually trust.">بيوتي وفاشون ولايف ستايل ومنتجات، من الفكرة والسكريبت للتصوير والمونتاج، وبحوّل المنتج لمحتوى حقيقي الناس بتصدّقه.</p>
+            <p class="sub edu" data-ar="بكالوريوس إعلام، جامعة القاهرة، وماجستير في الإذاعة، تخصص البودكاست وحرية تبادل الآراء بالإعلام." data-en="Bachelor of Mass Communication, Cairo University, and a master's in broadcasting, specialising in podcasting and the free exchange of opinion in media.">بكالوريوس إعلام، جامعة القاهرة، وماجستير في الإذاعة، تخصص البودكاست وحرية تبادل الآراء بالإعلام.</p>
       <div class="chips">
         <span class="chip" data-ar="بيوتي" data-en="Beauty">بيوتي</span>
         <span class="chip" data-ar="فاشون" data-en="Fashion">فاشون</span>
@@ -1302,7 +1422,7 @@ html body .op-frame{transform:translateX(-50%)!important}
 <section id="work">
   <div class="shead">
     <h2 data-ar="شغلي" data-en="Work">شغلي</h2>
-    <p data-ar="ريلز حقيقية من صفحتي، كلامي وصورتي وصوتي." data-en="Real reels from my page, my words, my face, my voice.">ريلز حقيقية من صفحتي — كلامي وصورتي وصوتي.</p>
+    <p data-ar="ريلز حقيقية من صفحتي، كلامي وصورتي وصوتي." data-en="Real reels from my page, my words, my face, my voice.">ريلز حقيقية من صفحتي، كلامي وصورتي وصوتي.</p>
     <span class="rule"></span>
   </div>
   <div class="filters" id="filters">
@@ -1336,7 +1456,7 @@ html body .op-frame{transform:translateX(-50%)!important}
 <section id="gallery">
   <div class="shead">
     <h2 data-ar="صور" data-en="Photos">صور</h2>
-    <p data-ar="من تصويري، موديل ومحتوى." data-en="From my shoots, modelling and content.">من تصويري — موديل ومحتوى.</p>
+    <p data-ar="من تصويري، موديل ومحتوى." data-en="From my shoots, modelling and content.">من تصويري، موديل ومحتوى.</p>
     <span class="rule"></span>
   </div>
   <div class="gal" id="gal"></div>
@@ -1346,16 +1466,29 @@ html body .op-frame{transform:translateX(-50%)!important}
   <div class="cbox rv">
     <div>
       <h2 data-ar="يلا نشتغل مع بعض" data-en="Let's work together">يلا نشتغل مع بعض</h2>
-      <p data-ar="ابعتولي منتجكم وفكرتكم، وأرجعلكم بمحتوى جاهز للنشر." data-en="Send me your product and your idea, I'll come back with content that's ready to post.">ابعتولي منتجكم وفكرتكم، وأرجعلكم بمحتوى جاهز للنشر.</p>
+      <p data-ar="ابعتولي منتجكم وفكرتكم، وأرجعلكم بمحتوى جاهز للنشر." data-en="Send me your product and your idea, and I'll come back with content that's ready to post.">ابعتولي منتجكم وفكرتكم، وأرجعلكم بمحتوى جاهز للنشر.</p>
       <a class="btn primary" href="https://wa.me/201090815216" target="_blank" rel="noopener" data-ar="تواصل على واتساب" data-en="Message on WhatsApp">تواصل على واتساب</a>
     </div>
     <div class="links" id="links"></div>
   </div>
 </section>
+
+<section id="thanks">
+  <div class="shead"><h2 data-ar="شكر خاص لبابا" data-en="Thank you, Dad">Thank you, Dad</h2><span class="rule"></span></div>
+  <div class="thanks">
+    <figure class="thanks-pic rv">
+      <img src="assets/ph/dad.jpg" alt="Yomna with her father" data-alt-en="Yomna with her father" data-alt-ar="يُمنى ووالدها" width="900" height="1600">
+    </figure>
+    <div class="thanks-copy rv">
+      <p class="quote" data-ar="كل حاجة في الصفحة دي سببها إنت." data-en="Everything on this page is here because of you.">Everything on this page is here because of you.</p>
+      <p class="sub" data-ar="إنت اللي خلاني أبدأ، وإنت اللي خلاني أكمل. شكرًا ليك من أول سطر لآخر سطر." data-en="You were the reason I started, and the reason I kept going. Thank you, from the first line to the last.">You were the reason I started, and the reason I kept going. Thank you, from the first line to the last.</p>
+    </div>
+  </div>
+</section>
 </main>
 
 <footer>
-  <span data-ar="© يُمنى أيمن · صانعة محتوى UGC وموديل" data-en="© Yomna Ayman · UGC creator & model">© يُمنى أيمن، صانعة محتوى UGC وموديل</span>
+  <span data-ar="© يُمنى أيمن · صانعة محتوى UGC وموديل" data-en="© Yomna Ayman · UGC creator & model">© يُمنى أيمن · صانعة محتوى UGC وموديل</span>
   <span style="opacity:.7">UGC · MODEL · CONTENT</span>
 </footer>
 
@@ -1372,18 +1505,17 @@ html body .op-frame{transform:translateX(-50%)!important}
 const SVC=[
  {ic:'<path d="M15 10l4.5-2.5v9L15 14"/><rect x="3" y="6" width="12" height="12" rx="3"/>', ar:['فيديوهات UGC','فيديو للمنتج بأسلوبي: سكريبت، تصوير، مونتاج، وجاهز للنشر.'], en:['UGC videos','A product video in my own voice: script, shoot, edit — ready to post.']},
  {ic:'<rect x="3" y="7" width="18" height="13" rx="3"/><circle cx="12" cy="13.5" r="3.6"/><path d="M8 7l1.6-2.4h4.8L16 7"/>', ar:['تصوير منتجات','صور وفيديوهات للمنتج في ستوديو البيت، بإضاءة وخلفيات نظيفة.'], en:['Product shoots','Photo and video of the product in my home studio, with clean light and backdrops.']},
- {ic:'<circle cx="12" cy="8" r="3.4"/><path d="M5 20c1.6-3.6 4-5.4 7-5.4s5.4 1.8 7 5.4"/>', ar:['موديل','تمثيل البراند في الصور والفيديوهات والحملات.'], en:['Modeling','Representing a brand in photos, videos and campaigns.']},
+ {ic:'<circle cx="12" cy="8" r="3.4"/><path d="M5 20c1.6-3.6 4-5.4 7-5.4s5.4 1.8 7 5.4"/>', ar:['موديل','تمثيل البراند في الصور والفيديوهات والحملات.'], en:['Modelling','Representing a brand in photos, videos and campaigns.']},
  {ic:'<path d="M12 4v10"/><rect x="9" y="2" width="6" height="12" rx="3"/><path d="M6 11a6 6 0 0 0 12 0M12 17v4"/>', ar:['فويس أوفر','تعليق صوتي للإعلانات والقصص وفيديوهات الموشن جرافيك.'], en:['Voice-over','Ads, storytelling and motion-graphics videos.']},
  {ic:'<rect x="4" y="4" width="16" height="16" rx="4"/><path d="M10 9l5 3-5 3z"/>', ar:['محتوى ريلز','أفكار وريلز قصيرة لمنصات السوشيال ميديا.'], en:['Reels content','Ideas and short-form videos for social platforms.']},
- {ic:'<path d="M4 20V9l8-5 8 5v11"/><path d="M9 20v-6h6v6"/>', ar:['ستوديو جاهز','أحدث المعدات في البيت، عشان التصوير ما يتأجلش عشان مكان.'], en:['A ready studio','The latest gear at home, so a shoot never waits on a location.']}
+ {ic:'<path d="M4 20V9l8-5 8 5v11"/><path d="M9 20v-6h6v6"/>', ar:['ستوديو جاهز','أحدث المعدات في البيت، عشان التصوير ما يتأجلش بسبب مكان.'], en:['A ready studio','The latest gear at home, so a shoot never waits on a location.']}
 ];
 const WORK=[
- {id:'Dfm0HUSoPxu',cat:'ugc',tag:'UGC · SKINCARE',ar:'روتين عنايتي ببشرتي مع منتجات Kiara 🩷',en:'My skincare routine with Kiara products 🩷'},
- {id:'Dfkaj0FIKz1',cat:'ugc',tag:'UGC · RETAIL',ar:'رجعنا نكمل جولتنا في بازار لميس 😍🛍️',en:'Back to Bazar Lamis for part two 😍🛍️'},
- {id:'Dfhm5xgIOGY',cat:'ugc',tag:'UGC · RETAIL',ar:'يوم جديد وجولة جديدة من يوميات يُمنى في بازار لميس ✨',en:'A new day, a new tour through Bazar Lamis ✨'},
- {id:'C8PM2Beo7GD',cat:'fashion',tag:'FASHION',ar:'هل الخمار بيكبّر في الشكل؟ الإجابة آه — بس بيكبّرك في نظر ربنا ✨',en:'Does the khimar make you look bigger? Yes — and bigger in God’s eyes ✨'},
- {id:'DgxWxH2IG69',cat:'life',tag:'LIFESTYLE',ar:'إنت أفضل صديق لنفسك 🤍',en:'You’re your own best friend 🤍'},
- {id:'DfX2drYohPo',cat:'life',tag:'LIFESTYLE',ar:'تستاهل عمري كله 🩷',en:'You deserve my whole life 🩷'}
+ {id:'Dfm0HUSoPxu',cat:'ugc',tag:'SKINCARE',ar:'روتين عنايتي ببشرتي مع منتجات Kiara 💗',en:'My skincare routine with Kiara products 💗'},
+ {id:'Dfkaj0FIKz1',cat:'ugc',tag:'RETAIL',ar:'رجعنا نكمل جولتنا في بازار لميس 😍🛍️',en:'Back to Bazar Lamis for part two 😍🛍️'},
+ {id:'Dfhm5xgIOGY',cat:'ugc',tag:'RETAIL',ar:'يوم جديد وجولة جديدة من يوميات يُمنى في بازار لميس ✨',en:'A new day, a new tour through Bazar Lamis ✨'},
+ {id:'punto',cat:'fashion',tag:'FASHION',ar:'بجرب قطع بونتو ستور: البطاطين وبعدين الهوديز 💗',en:'A Punto store try-on: bedding, then the hoodies 💗'},
+ {id:'DgxWxH2IG69',cat:'life',tag:'LIFESTYLE',ar:'إنت أفضل صديق لنفسك 🤍',en:"You're your own best friend 🤍"}
 ];
 const AUDIOS=[];
 const VOV=[
@@ -1397,7 +1529,7 @@ const VOV=[
  {id:'vo-night',g:'story',tag:'VOICE-OVER',ar:'حكاية',en:'Story'},
  {id:'vo-countdown',g:'story',tag:'VOICE-OVER',ar:'حكاية',en:'Story'}
 ];
-const GAL=['09','16','03','04','05','12','10','11','15'];
+const GAL=['09','16','03','04','05','12','10','11','15','ph/p1','ph/p2','ph/p3','ph/p4','ph/p5','ph/p6','ph/p7'];
 const LINKS=[
  {t:['واتساب','WhatsApp'],s:'+20 109 081 5216',h:'https://wa.me/201090815216',ic:'<path d="M12 2a10 10 0 0 0-8.6 15L2 22l5.1-1.3A10 10 0 1 0 12 2Zm5.6 14.2c-.2.6-1.2 1.2-1.7 1.2-.5.1-1 .1-1.7-.1-.4-.1-1-.3-1.7-.6-2.9-1.3-4.8-4.3-4.9-4.5-.2-.2-1.2-1.6-1.2-3s.7-2.1 1-2.4c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.8 1.9c.1.2.1.4 0 .5l-.4.6-.3.3c-.1.2-.2.3 0 .5.2.4.8 1.3 1.6 2 1 .9 1.9 1.2 2.2 1.3.2.1.4.1.5-.1l.8-.9c.2-.2.3-.2.5-.1l1.8.9c.3.1.4.2.5.3.1.2.1.7-.1 1.2Z"/>'},
  {t:['إنستجرام','Instagram'],s:'@by.yomnaayman',h:'https://www.instagram.com/by.yomnaayman',ic:'<path d="M12 7.2A4.8 4.8 0 1 0 12 16.8 4.8 4.8 0 0 0 12 7.2Zm0 7.9a3.1 3.1 0 1 1 0-6.2 3.1 3.1 0 0 1 0 6.2Zm6.1-8.1a1.1 1.1 0 1 1-2.2 0 1.1 1.1 0 0 1 2.2 0ZM12 4.6c-2.4 0-2.7 0-3.6.05-.9.04-1.5.18-2 .38a3.9 3.9 0 0 0-1.5 1 3.9 3.9 0 0 0-1 1.5c-.2.5-.34 1.1-.38 2C3.5 10.4 3.5 10.7 3.5 12s0 1.6.05 2.5c.04.9.18 1.5.38 2a3.9 3.9 0 0 0 1 1.5 3.9 3.9 0 0 0 1.5 1c.5.2 1.1.34 2 .38.9.05 1.2.05 3.6.05s2.7 0 3.6-.05c.9-.04 1.5-.18 2-.38a4.2 4.2 0 0 0 2.5-2.5c.2-.5.34-1.1.38-2 .05-.9.05-1.2.05-2.5s0-1.6-.05-2.5c-.04-.9-.18-1.5-.38-2a4.2 4.2 0 0 0-2.5-2.5c-.5-.2-1.1-.34-2-.38-.9-.05-1.2-.05-3.6-.05Zm0 1.6c2.3 0 2.6 0 3.5.05.8.04 1.2.17 1.5.29.4.15.7.33 1 .62.3.3.47.6.62 1 .12.3.25.7.29 1.5.05.9.05 1.2.05 3.5s0 2.6-.05 3.5c-.04.8-.17 1.2-.29 1.5-.15.4-.33.7-.62 1-.3.3-.6.47-1 .62-.3.12-.7.25-1.5.29-.9.05-1.2.05-3.5.05s-2.6 0-3.5-.05c-.8-.04-1.2-.17-1.5-.29a2.7 2.7 0 0 1-1-.62 2.7 2.7 0 0 1-.62-1c-.12-.3-.25-.7-.29-1.5C5.3 14.6 5.3 14.3 5.3 12s0-2.6.05-3.5c.04-.8.17-1.2.29-1.5.15-.4.33-.7.62-1 .3-.3.6-.47 1-.62.3-.12.7-.25 1.5-.29C9.4 6.2 9.7 6.2 12 6.2Z"/>'},
@@ -1414,19 +1546,20 @@ const MW=['UGC','بيوتي','FASHION','لايف ستايل','PRODUCT','فويس
 // services
 $('#svcGrid').innerHTML=SVC.map(s=>`<article class="svc rv"><i><svg viewBox="0 0 24 24">${s.ic}</svg></i><h3 data-ar="${s.ar[0]}" data-en="${s.en[0]}">${s.ar[0]}</h3><p data-ar="${s.ar[1]}" data-en="${s.en[1]}">${s.ar[1]}</p></article>`).join('');
 
-const TAG_AR={'UGC · SKINCARE':'UGC · سكين كير','UGC · RETAIL':'UGC · تجزئة','FASHION':'فاشون','LIFESTYLE':'لايف ستايل','VOICE-OVER':'فويس أوفر'};
+const TAG_AR={'SKINCARE':'سكين كير','RETAIL':'تجزئة','FASHION':'فاشون','LIFESTYLE':'لايف ستايل','VOICE-OVER':'فويس أوفر'};
 
 // work
-$('#workGrid').innerHTML=WORK.map(w=>`<article class="card rv" data-cat="${w.cat}" data-id="${w.id}" tabindex="0">
-  <div class="shot"><img loading="lazy" decoding="async" src="assets/poster/${w.id}.jpg" alt="${w.en}" data-alt-en="${w.en}" data-alt-ar="${w.ar}" width="720" height="1280">
-  <div class="play"><span><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></span></div></div>
+$('#workGrid').innerHTML=WORK.map(w=>`<article class="card rv" data-cat="${w.cat}" data-id="${w.id}"${w.kind==='photo'?' data-kind="photo"':''} tabindex="0">
+  <div class="shot"><img loading="lazy" decoding="async" src="${w.src||('assets/poster/'+w.id+'.jpg')}" alt="${w.en}" data-alt-en="${w.en}" data-alt-ar="${w.ar}" width="720" height="1280">
+  ${w.kind==='photo'?'':'<div class="play"><span><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></span></div>'}</div>
   <div class="meta"><span class="tag" data-ar="${TAG_AR[w.tag]||w.tag}" data-en="${w.tag}">${w.tag}</span><p class="cap" data-ar="${w.ar}" data-en="${w.en}">${w.ar}</p></div>
 </article>`).join('');
 
 // gallery
-const shapes=['tall','','','wide','','tall','','','','','',''];
-const GALDIM={'09':[960,1200],'16':[960,1200],'03':[960,1200],'04':[960,1200],'05':[960,1200],'12':[960,1200],'10':[900,1200],'11':[1080,1080],'15':[738,923]};
-$('#gal').innerHTML=GAL.map((n,i)=>`<figure class="rv ${shapes[i]||''}" tabindex="0" role="button" aria-label="Open photo ${i+1}"><img loading="${i<2?'eager':'lazy'}" decoding="async" src="assets/p/${n}.jpg" width="${GALDIM[n][0]}" height="${GALDIM[n][1]}" alt="Yomna Ayman" data-alt-en="Yomna Ayman" data-alt-ar="يُمنى أيمن" data-full="assets/p/${n}.jpg"></figure>`).join('');
+const shapes=[];
+const GALDIM={'09':[960,1200],'16':[960,1200],'03':[960,1200],'04':[960,1200],'05':[960,1200],'12':[960,1200],'10':[900,1200],'11':[1080,1080],'15':[738,923],'ph/p1':[720,1280],'ph/p2':[720,1280],'ph/p3':[720,1280],'ph/p4':[720,1280],'ph/p5':[720,1280],'ph/p6':[720,1280],'ph/p7':[720,1280]};
+$('#gal').innerHTML=GAL.map((n,i)=>`<figure class="rv ${shapes[i]||''}" tabindex="0" role="button" aria-label="Open photo ${i+1}"><img loading="${i<2?'eager':'lazy'}" decoding="async" src="assets/${n.includes('/')?n:'p/'+n}.jpg" width="${GALDIM[n][0]}" height="${GALDIM[n][1]}" alt="Yomna Ayman" data-alt-en="Yomna Ayman" data-alt-ar="يُمنى أيمن" data-full="assets/${n.includes('/')?n:'p/'+n}.jpg"></figure>`).join('');
+$('#gal').querySelectorAll('figure').forEach((f,i)=>{if(i>=9)f.querySelector('img').style.objectPosition='50% 24%';});
 
 // voice-over
 $('#audios').innerHTML=AUDIOS.map((a,i)=>`<div class="audio" data-src="${a.src}">
@@ -1477,6 +1610,10 @@ function flipTheme(x,y){
 }
 if(tb)tb.onclick=()=>{const b=tb.getBoundingClientRect();flipTheme(b.left+b.width/2,b.top+b.height/2);};
 
+
+// filters: hide a pill whose category has no cards
+document.querySelectorAll('#filters .fbtn').forEach(function(b){var f=b.dataset.f;if(f!=='all'&&!WORK.some(function(w){return w.cat===f;}))b.remove();});
+
 // filters
 $('#filters').addEventListener('click',e=>{
   const b=e.target.closest('.fbtn'); if(!b)return;
@@ -1489,14 +1626,15 @@ $('#filters').addEventListener('click',e=>{
 const modal=$('#modal'), mv=$('#mVideo'), mi=$('#mImg'), mc=$('#mCap');
 function videoSrc(id){if(id.indexOf('vo/')===0)return 'assets/'+id+'.mp4';if(VOV.some(v=>v.id===id))return 'assets/vo/'+id+'.mp4';return 'assets/v/clip-'+id+'.mp4';}
 function openVideo(id,cap){mi.style.display='none';mv.style.display='block';mv.src=videoSrc(id);mc.textContent=cap;modal.classList.add('on');mv.play().catch(()=>{});}
-function openImg(src){mv.pause();mv.removeAttribute('src');mv.style.display='none';mi.style.display='block';mi.src=src;mc.textContent='';modal.classList.add('on');}
+function openImg(src,cap){mv.pause();mv.removeAttribute('src');mv.style.display='none';mi.style.display='block';mi.src=src;mc.textContent=cap||'';modal.classList.add('on');}
 function closeModal(){modal.classList.remove('on');mv.pause();mv.removeAttribute('src');try{mv.load()}catch(e){}mi.removeAttribute('src');mv.style.display='block';mi.style.display='none';}
 $('#mClose').onclick=closeModal;
 modal.addEventListener('click',e=>{if(e.target===modal)closeModal()});
 document.addEventListener('keydown',e=>{if(e.key==='Escape')closeModal()});
 $('#workGrid').addEventListener('click',e=>{
   const c=e.target.closest('.card'); if(!c)return;
-  const w=WORK.find(x=>x.id===c.dataset.id); openVideo(w.id, w[LANG]);
+  const w=WORK.find(x=>x.id===c.dataset.id);
+  if(w&&w.kind==='photo'){openImg(w.src, w[LANG]);}else{openVideo(w.id, w[LANG]);}
 });
 $('#gal').addEventListener('click',e=>{const f=e.target.closest('figure'); if(f)openImg(f.querySelector('img').dataset.full)});
 document.addEventListener('keydown',e=>{
@@ -1505,7 +1643,7 @@ document.addEventListener('keydown',e=>{
   if(el.classList.contains('card')){
     e.preventDefault();
     if(el.dataset.vo){const v=VOV.find(x=>x.id===el.dataset.vo); if(v)openVideo(v.id,v[LANG]);}
-    else {const w=WORK.find(x=>x.id===el.dataset.id); if(w)openVideo(w.id,w[LANG]);}
+    else {const w=WORK.find(x=>x.id===el.dataset.id); if(w){w.kind==='photo'?openImg(w.src,w[LANG]):openVideo(w.id,w[LANG]);}}
   } else if(el.tagName==='FIGURE'){
     e.preventDefault(); const im=el.querySelector('img'); if(im)openImg(im.dataset.full);
   }
@@ -1758,7 +1896,15 @@ document.querySelector('.vo-groups').addEventListener('click',e=>{
     if(c){
       var vis=[].slice.call(document.querySelectorAll('#workGrid .card:not(.hide)'));
       var ws=vis.map(function(el){return WORK.filter(function(x){return x.id===el.dataset.id})[0]}).filter(Boolean);
-      var i=vis.indexOf(c); set(ws, i<0?0:i, 'video'); return;
+      var i=vis.indexOf(c); var cur=ws[i];
+      if(cur&&cur.kind==='photo'){
+        var photos=ws.filter(function(x){return x.kind==='photo';});
+        set(photos.map(function(x){return x.src;}), Math.max(0,photos.indexOf(cur)), 'img');
+      } else {
+        var vids=ws.filter(function(x){return x.kind!=='photo';});
+        set(vids, Math.max(0,vids.indexOf(cur)), 'video');
+      }
+      return;
     }
     var f=closest('#gal figure');
     if(f){
@@ -1985,16 +2131,29 @@ document.querySelector('.vo-groups').addEventListener('click',e=>{
   /* --- soft light following the cursor --- */
   if(FINE){
     var light=document.createElement('div'); light.id='cursorLight'; document.body.appendChild(light);
-    var lx=0,ly=0,tx=0,ty=0,on=false;
-    addEventListener('pointermove',function(e){
-      tx=e.clientX; ty=e.clientY;
-      if(!on){ on=true; light.style.opacity='1'; lx=tx; ly=ty; }
-    },{passive:true});
-    (function loop(){
-      lx+=(tx-lx)*0.09; ly+=(ty-ly)*0.09;
-      light.style.left=lx+'px'; light.style.top=ly+'px';
-      requestAnimationFrame(loop);
-    })();
+    var px=0,py=0,queued=0,seen=false;
+    function ensure(){ if(!light.isConnected) document.body.appendChild(light); }
+    function place(){
+      queued=0;
+      ensure();
+      light.style.transform='translate3d('+px+'px,'+py+'px,0) translate(-50%,-50%)';
+    }
+    function follow(e){
+      px=e.clientX; py=e.clientY;
+      ensure();
+      if(!seen){ seen=true; light.style.transition='none'; light.style.opacity='1'; place(); setTimeout(function(){ light.style.transition=''; },60); return; }
+      if(!queued) queued=requestAnimationFrame(place);
+    }
+    addEventListener('pointerrawupdate',follow,{passive:true});
+    addEventListener('pointermove',follow,{passive:true});
+    addEventListener('pointerdown',follow,{passive:true});
+    addEventListener('pointerenter',function(){ if(seen) light.style.opacity='1'; });
+    addEventListener('pointerleave',function(){ light.style.opacity='0'; });
+    addEventListener('blur',function(){ light.style.opacity='0'; });
+    /* the language and theme switches re-apply attributes on <html>; re-assert the light if anything
+       detached it or left a stale transform behind */
+    new MutationObserver(function(){ ensure(); if(seen){ light.style.opacity='1'; if(!queued) queued=requestAnimationFrame(place); } })
+      .observe(document.documentElement,{attributes:true,attributeFilter:['lang','dir','data-theme']});
     /* --- magnetic buttons --- */
     document.querySelectorAll('.btn,.fbtn').forEach(function(el){
       el.addEventListener('pointermove',function(e){
@@ -2080,7 +2239,7 @@ document.querySelector('.vo-groups').addEventListener('click',e=>{
   var st=0;
   addEventListener('scroll',function(){ var now=Date.now(); if(now-st>180){ st=now; requestAnimationFrame(sweep); } },{passive:true});
   addEventListener('error',function(){ document.querySelectorAll('.rv').forEach(reveal); });
-  if(matchMedia('(hover:hover) and (pointer:fine)').matches){
+  if(matchMedia('(hover:hover) and (pointer:fine)').matches && !document.getElementById('cursorLight')){
     var light=document.createElement('div'); light.id='cursorLight'; document.body.appendChild(light);
     var lx=0,ly=0,tx=0,ty=0,on=false;
     addEventListener('pointermove',function(e){ tx=e.clientX; ty=e.clientY;
